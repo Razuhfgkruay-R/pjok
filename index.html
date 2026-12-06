@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Latihan Soal PSAS PJOK Kelas XII - PG</title>
+  <style>
+    :root {
+      --bg-base: #e0e5ec;
+      --bg-surface: #e0e5ec;
+      --text-primary: #2d3748;
+      --text-secondary: #5a677d;
+      --accent: #3b6ef6;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --heart: #e11d48;
+      --shadow-light: #ffffff;
+      --shadow-dark: #a3b1c6;
+      --neu-out: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+      --neu-out-sm: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+      --neu-in: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+      --neu-in-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    @media print {
+      body {
+        display: none !important;
+      }
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Neumorphic Buttons */
+    .neu-btn {
+      border: none;
+      outline: none;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--neu-out-sm);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .neu-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .neu-btn:active,
+    .neu-btn.active {
+      box-shadow: var(--neu-in-sm);
+      transform: translateY(0);
+      color: var(--accent);
+    }
+
+    .neu-btn.primary {
+      color: var(--accent);
+    }
+
+    .neu-btn.success {
+      color: var(--success);
+    }
+
+    .neu-btn.danger {
+      color: var(--danger);
+    }
+
+    .neu-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Mobile Quick Bar */
+    .mobile-toolbar {
+      display: none;
+    }
+
+    /* Layout Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Question Card */
+    .card {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topic-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Info Box (Optional Material Note) */
+    .passage-box {
+      display: none;
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      border-left: 3.5px solid var(--accent);
+    }
+
+    .passage-box.visible {
+      display: block;
+    }
+
+    .passage-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .passage-body {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    .passage-body p + p {
+      margin-top: 9px;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .option-item {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 2px solid transparent;
+      text-align: left;
+      width: 100%;
+    }
+
+    .option-item:hover:not(.locked) {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    .option-item.selected {
+      box-shadow: var(--neu-in);
+      border-color: rgba(59, 110, 246, 0.45);
+      color: var(--accent);
+    }
+
+    .option-item.correct {
+      box-shadow: var(--neu-in);
+      border-color: rgba(22, 163, 74, 0.55);
+      color: var(--success);
+    }
+
+    .option-item.wrong {
+      box-shadow: var(--neu-in);
+      border-color: rgba(220, 38, 38, 0.55);
+      color: var(--danger);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-letter,
+    .option-item.correct .option-letter,
+    .option-item.wrong .option-letter {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .option-label {
+      font-size: 0.95rem;
+      font-weight: 500;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .option-status-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Ready-to-Submit Banner inside Question Card */
+    .finish-prompt {
+      display: none;
+      margin-bottom: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      border: 1.5px solid rgba(22, 163, 74, 0.4);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .finish-prompt.visible {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .finish-prompt-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 8px;
+      margin-bottom: 22px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+    }
+
+    .explanation-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .explanation-steps {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Card Footer Nav */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stats-box {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .stats-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stats-title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-close-mobile {
+      display: none;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b6ef6, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .stats-summary {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .nav-num {
+      height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-num:hover {
+      color: var(--accent);
+    }
+
+    .nav-num.current {
+      box-shadow: var(--neu-in-sm);
+      color: var(--accent);
+      border: 1.5px solid rgba(59, 110, 246, 0.5);
+    }
+
+    .nav-num.answered {
+      color: var(--accent);
+      background: #dce4f2;
+    }
+
+    .nav-num.graded-correct {
+      color: var(--success);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .nav-num.graded-wrong {
+      color: var(--danger);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    /* Dedicated Result Screen (Lihat Nilai) */
+    .result-screen {
+      display: none;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .result-screen.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .score-circle {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .grade-predicate {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .result-stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0 24px;
+    }
+
+    .stat-chip {
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Welcome & Donation Popup Modal */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(224, 229, 236, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .popup-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-surface);
+      box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+    }
+
+    .popup-overlay.open .popup-card {
+      transform: scale(1);
+    }
+
+    .popup-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: none;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .popup-close-btn:hover {
+      color: var(--danger);
+    }
+
+    .popup-close-btn:active {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .popup-badge-love {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      margin-top: 10px;
+    }
+
+    .popup-badge-love svg {
+      color: var(--heart);
+      flex-shrink: 0;
+    }
+
+    .popup-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .popup-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .qr-frame {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 18px;
+      padding: 12px;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .qr-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 10px;
+    }
+
+    .popup-action-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      color: var(--accent);
+      border-radius: 14px;
+    }
+
+    /* Security Guard Overlay (Anti-Inspect) */
+    .security-shield {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--bg-base);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .security-shield.active {
+      display: flex;
+    }
+
+    .security-box {
+      max-width: 380px;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       MOBILE RESPONSIVE & THUMB-FRIENDLY ERGONOMICS (< 900px)
+       ========================================================= */
+    @media (max-width: 900px) {
+      body {
+        padding: 14px 12px 96px;
+      }
+
+      .header {
+        padding: 14px 16px;
+        border-radius: 18px;
+        margin-bottom: 14px;
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-text h1 {
+        font-size: 1.02rem;
+      }
+
+      .brand-text p {
+        font-size: 0.75rem;
+      }
+
+      .header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .header-actions .neu-btn {
+        padding: 9px 8px;
+        font-size: 0.76rem;
+        gap: 5px;
+      }
+
+      .mobile-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--bg-surface);
+        box-shadow: var(--neu-out-sm);
+        border-radius: 16px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+      }
+
+      .mobile-progress-info {
+        flex: 1;
+      }
+
+      .mobile-progress-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+      }
+
+      .mobile-progress-bar {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--bg-surface);
+        box-shadow: var(--neu-in-sm);
+        overflow: hidden;
+      }
+
+      .mobile-progress-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #3b6ef6, #60a5fa);
+        border-radius: 999px;
+        transition: width 0.3s ease;
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+        box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+      }
+
+      .passage-body {
+        font-size: 0.87rem;
+      }
+
+      .question-text {
+        font-size: 0.98rem;
+        line-height: 1.65;
+        margin-bottom: 18px;
+      }
+
+      .options-list {
+        gap: 11px;
+        margin-bottom: 16px;
+      }
+
+      .option-item {
+        padding: 12px 13px;
+        gap: 11px;
+        border-radius: 13px;
+      }
+
+      .option-item:hover:not(.locked) {
+        transform: none;
+      }
+
+      .option-letter {
+        width: 30px;
+        height: 30px;
+        font-size: 0.82rem;
+        border-radius: 9px;
+      }
+
+      .option-label {
+        font-size: 0.9rem;
+      }
+
+      .card-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 900;
+        background: rgba(224, 229, 236, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(163, 177, 198, 0.45);
+        box-shadow: 0 -4px 16px rgba(163, 177, 198, 0.35);
+        display: grid;
+        grid-template-columns: 1fr 1.1fr 1.15fr;
+        gap: 8px;
+      }
+
+      .card-footer .neu-btn {
+        padding: 11px 8px;
+        font-size: 0.8rem;
+        border-radius: 12px;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset: 0;
+        z-index: 9500;
+        background: rgba(224, 229, 236, 0.85);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        padding: 16px;
+        justify-content: flex-end;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+      }
+
+      .sidebar.mobile-open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .sidebar .stats-box:first-child {
+        display: none;
+      }
+
+      .sidebar .stats-box:last-child {
+        max-height: 75vh;
+        overflow-y: auto;
+        border-radius: 24px;
+        padding: 20px 16px;
+      }
+
+      .drawer-close-mobile {
+        display: inline-flex;
+        padding: 6px 10px;
+        font-size: 0.78rem;
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+
+      .nav-num {
+        height: 40px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+  <!-- Security Guard Overlay -->
+  <div class="security-shield" id="securityShield">
+    <div class="security-box">
+      <div class="brand-icon" style="margin: 0 auto 14px; color: var(--danger);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 style="font-size: 1.1rem; margin-bottom: 6px;">Akses Inspeksi Dibatasi</h2>
+      <p style="font-size: 0.85rem; color: var(--text-secondary);">
+        Halaman ini dilindungi oleh sistem keamanan Razuhfgkruay. Tutup panel inspeksi untuk melanjutkan latihan.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pop-up Sambutan & QR Donasi -->
+  <div class="popup-overlay" id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="popupHeading">
+    <div class="popup-card">
+      <button type="button" class="popup-close-btn" id="btnClosePopup" aria-label="Tutup pop-up">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="popup-badge-love">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span>Dibuat dengan cinta oleh Razuhfgkruay</span>
+      </div>
+
+      <h2 class="popup-title" id="popupHeading">Dukung Razuhfgkruay</h2>
+      <p class="popup-subtitle">Pindai kode QR di bawah ini jika ingin memberikan sepiring Indomie.</p>
+
+      <div class="qr-frame">
+        <img
+          src="qr-qris.jpeg"
+          alt="QR Code Donasi Razuhfgkruay"
+          draggable="false"
+          onerror="this.style.display='none'; document.getElementById('qrFallbackBox').style.display='flex';"
+        />
+        <div class="qr-fallback" id="qrFallbackBox">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v3h-3"></path>
+            <path d="M14 20h3"></path>
+            <path d="M20 20h.01"></path>
+          </svg>
+          <span>Letakkan file <strong>qr-qris.jpeg</strong> di folder yang sama</span>
+        </div>
+      </div>
+
+      <button type="button" class="neu-btn popup-action-btn" id="btnStartQuiz">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span>Mulai Latihan Soal</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="container" id="appRoot">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="13.5" r="7.5"></circle>
+            <path d="M11 2.5h5"></path>
+            <path d="M13.5 2.5v3.5"></path>
+            <path d="M19 7.5l1.5-1.5"></path>
+            <polyline points="13.5 10 13.5 13.5 16 15"></polyline>
+            <line x1="2" y1="10.5" x2="4.5" y2="10.5"></line>
+            <line x1="1.5" y1="13.5" x2="4" y2="13.5"></line>
+            <line x1="2.5" y1="16.5" x2="5" y2="16.5"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Latihan PSAS PJOK Kelas XII</h1>
+          <p>50 Soal Acak &bull; Lari 400 Meter, Lempar Lembing &amp; Senam Lantai</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="neu-btn" id="btnOpenDonate" title="Buka QR Donasi & Kredit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v6h-6"></path>
+          </svg>
+          <span>QR Donasi</span>
+        </button>
+
+        <button type="button" class="neu-btn" id="btnToggleStudy" title="Tampilkan atau sembunyikan kunci & pembahasan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span id="studyBtnLabel">Pembahasan</span>
+        </button>
+
+        <button type="button" class="neu-btn success" id="btnHeaderGrade">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span id="headerGradeLabel">Lihat Nilai</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Quick Toolbar -->
+    <div class="mobile-toolbar" id="mobileToolbar">
+      <div class="mobile-progress-info">
+        <div class="mobile-progress-top">
+          <span id="mobileAnsweredLabel">0 / 50 Terjawab</span>
+          <span id="mobilePercentLabel">0%</span>
+        </div>
+        <div class="mobile-progress-bar">
+          <div class="mobile-progress-bar-fill" id="mobileProgressFill"></div>
+        </div>
+      </div>
+      <button type="button" class="neu-btn primary" id="btnOpenNavDrawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Nomor</span>
+      </button>
+    </div>
+
+    <!-- Dedicated Result Screen (Lihat Nilai) -->
+    <section class="result-screen" id="resultScreen">
+      <div class="score-circle">
+        <span class="score-value" id="scoreValue">0</span>
+        <span class="score-sub">Nilai Akhir</span>
+      </div>
+      <div class="grade-predicate" id="gradePredicate">Evaluasi Selesai</div>
+      <h2 style="font-size: 1.2rem; margin-bottom: 6px;">Rekap Hasil Latihan Soal</h2>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto;">
+        Kamu telah menyelesaikan sesi latihan. Gunakan tombol di bawah untuk meninjau kunci jawaban beserta pembahasan setiap soal, atau ulangi latihan dengan urutan materi dan pilihan acak baru.
+      </p>
+
+      <div class="result-stats-row">
+        <div class="stat-chip" style="color: var(--success);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span id="correctCount">0 Benar</span>
+        </div>
+        <div class="stat-chip" style="color: var(--danger);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <span id="wrongCount">0 Salah</span>
+        </div>
+        <div class="stat-chip" style="color: var(--warning);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span id="emptyCount">0 Kosong</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="neu-btn primary" id="btnReviewAnswers">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Tinjau Jawaban &amp; Pembahasan</span>
+        </button>
+
+        <button type="button" class="neu-btn danger" id="btnResetFromResult">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Ulangi &amp; Acak Soal</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Quiz Content -->
+    <main class="main-grid" id="quizMainGrid">
+      <!-- Question Container -->
+      <section class="card">
+        <div class="question-meta">
+          <span class="badge" id="questionBadge">Soal 1 dari 50</span>
+          <span class="topic-tag" id="questionTopic">Lari 400 Meter</span>
+        </div>
+
+        <!-- Ringkasan Referensi Materi (Opsional jika dibutuhkan soal) -->
+        <div class="passage-box" id="passageBox">
+          <div class="passage-header" id="passageHeader">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span id="passageTitle">Referensi Materi</span>
+          </div>
+          <div class="passage-body" id="passageBody"></div>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <!-- Banner otomatis muncul ketika semua soal terjawab / di soal terakhir -->
+        <div class="finish-prompt" id="finishPrompt">
+          <div class="finish-prompt-text" id="finishPromptText">
+            Semua soal telah dijawab. Siap melihat nilai akhir?
+          </div>
+          <button type="button" class="neu-btn success" id="btnPromptSeeScore">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Lihat Nilai Sekarang</span>
+          </button>
+        </div>
+
+        <div class="explanation-box" id="explanationBox">
+          <div class="explanation-header">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Konsep Kunci &amp; Pembahasan</span>
+          </div>
+          <div class="formula-pill" id="formulaText"></div>
+          <div class="explanation-steps" id="explanationSteps"></div>
+        </div>
+
+        <div class="card-footer">
+          <button type="button" class="neu-btn" id="btnPrev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button type="button" class="neu-btn primary" id="btnCheckSingle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Kunci &amp; Bahas</span>
+          </button>
+
+          <button type="button" class="neu-btn" id="btnNext">
+            <span id="btnNextLabel">Selanjutnya</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sidebar Navigator (Drawer on Mobile) -->
+      <aside class="sidebar" id="sidebarDrawer">
+        <div class="stats-box">
+          <div class="stats-title">
+            <div class="stats-title-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Progres Pengerjaan</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="stats-summary">
+            <span id="answeredLabel">0 / 50 Terjawab</span>
+            <span id="percentLabel">0%</span>
+          </div>
+        </div>
+
+        <div class="stats-box">
+          <div class="stats-title">
+            <div class="stats-title-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Navigasi Nomor Soal</span>
+            </div>
+            <button type="button" class="neu-btn danger drawer-close-mobile" id="btnCloseNavDrawer">
+              <span>Tutup</span>
+            </button>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div style="margin-top: 16px; display: flex; gap: 10px;">
+            <button type="button" class="neu-btn success" id="btnDrawerSeeScore" style="flex: 1;">
+              <span>Lihat Nilai</span>
+            </button>
+            <button type="button" class="neu-btn danger" id="btnDrawerReset" style="flex: 1;">
+              <span>Acak Ulang</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         ANTI-COPY, ANTI-INSPECT & ANTI-DOWNLOAD PROTECTION
+         ========================================================= */
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      ["copy", "cut", "paste", "dragstart", "selectstart"].forEach(function (evt) {
+        document.addEventListener(evt, function (e) {
+          e.preventDefault();
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = (e.key || "").toUpperCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+        if (
+          e.key === "F12" ||
+          (ctrlOrMeta && e.shiftKey && (key === "I" || key === "J" || key === "C" || key === "K")) ||
+          (ctrlOrMeta && (key === "U" || key === "S" || key === "P" || key === "C" || key === "A" || key === "X"))
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      const shieldEl = document.getElementById("securityShield");
+      function detectDevTools() {
+        const isDesktop = window.innerWidth > 900 && !("ontouchstart" in window);
+        if (!isDesktop) return;
+        const widthDiff = window.outerWidth - window.innerWidth > 170;
+        const heightDiff = window.outerHeight - window.innerHeight > 170;
+        if (widthDiff || heightDiff) {
+          shieldEl.classList.add("active");
+        } else {
+          shieldEl.classList.remove("active");
+        }
+      }
+      window.addEventListener("resize", detectDevTools);
+      setInterval(detectDevTools, 1200);
+
+      /* =========================================================
+         REFERENSI MATERI OPSIONAL (PASSAGES)
+         ========================================================= */
+      const passages = {};
+
+      /* =========================================================
+         BANK SOAL PJOK TERKELOMPOK (k = kunci terenkripsi: (idx + 7) * 3)
+         ========================================================= */
+      const encodeKey = (idx) => (idx + 7) * 3;
+      const decodeKey = (code) => Math.round(code / 3) - 7;
+
+      const questionGroups = [
+        // KELOMPOK 1: Nomor Lari 400 Meter — Teknik Dasar & Peraturan (16 Soal)
+        {
+          groupId: "lari-400m",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Lari 400 Meter (Teknik Dasar)",
+              q: "Dalam cabang olahraga atletik, nomor lari 400 meter dikelompokkan ke dalam kategori lari jarak pendek (sprint) karena ....",
+              options: [
+                "pelari diperbolehkan berjalan cepat saat melewati tikungan kedua",
+                "pelari harus mempertahankan kecepatan maksimal sejak start hingga finis",
+                "perlombaan dilakukan secara beregu dengan sistem estafet",
+                "pelari wajib menggunakan start berdiri agar hemat tenaga",
+                "penentuan pemenang dihitung berdasarkan gaya lari paling rapi"
+              ],
+              k: encodeKey(1),
+              formula: "Klasifikasi Nomor Lari Jarak Pendek (100 m, 200 m, 400 m)",
+              steps: "Lari 400 meter termasuk nomor sprint terjauh yang menuntut kecepatan maksimal dan daya tahan kecepatan dari garis start sampai garis finis tanpa fase berjalan santai."
+            },
+            {
+              topic: "Lari 400 Meter (Teknik Start)",
+              q: "Jenis start yang wajib digunakan oleh seluruh pelari dalam perlombaan lari 400 meter resmi adalah ....",
+              options: [
+                "start melayang",
+                "start berdiri",
+                "start jongkok",
+                "start berjalan",
+                "start duduk"
+              ],
+              k: encodeKey(2),
+              formula: "Teknik Start Wajib Nomor Sprint",
+              steps: "Seluruh nomor lari jarak pendek (100 m, 200 m, dan 400 m) wajib menggunakan <strong>start jongkok</strong> (dengan bantuan balok start) untuk menghasilkan tolakan kaki awal yang paling eksplosif."
+            },
+            {
+              topic: "Lari 400 Meter (Teknik Start)",
+              q: "Posisi kedua tangan yang benar saat wasit memberikan aba-aba \"Bersedia\" pada start jongkok adalah ....",
+              options: [
+                "diletakkan tepat di atas garis start dengan jari-jari rapat",
+                "diletakkan di belakang garis start membentuk huruf V terbalik selebar bahu",
+                "bertumpu pada kepalan tangan di depan garis start",
+                "diletakkan di samping lutut kaki depan dengan siku ditekuk",
+                "diluruskan ke belakang untuk menjaga keseimbangan tubuh"
+              ],
+              k: encodeKey(1),
+              formula: "Posisi Tangan Aba-Aba \"Bersedia\"",
+              steps: "Pada aba-aba \"Bersedia\", kedua tangan diletakkan di belakang garis start (tidak menyentuh garis) selebar bahu dengan ibu jari dan keempat jari lainnya membentuk huruf V terbalik."
+            },
+            {
+              topic: "Lari 400 Meter (Teknik Start)",
+              q: "Perubahan sikap tubuh yang terjadi saat aba-aba berubah dari \"Bersedia\" menjadi \"Siap\" adalah ....",
+              options: [
+                "pinggul diangkat lebih tinggi dari bahu dan berat badan condong ke depan",
+                "lutut kaki belakang tetap menempel di tanah sambil menoleh ke samping",
+                "kedua kaki diluruskan sepenuhnya sebelum pistol start dibunyikan",
+                "pandangan diarahkan lurus ke atas untuk mengatur pernapasan",
+                "badan ditarik mundur agar tolakan kaki terasa lebih ringan"
+              ],
+              k: encodeKey(0),
+              formula: "Mekanika Tubuh Aba-Aba \"Siap\"",
+              steps: "Saat aba-aba \"Siap\", lutut kaki belakang diangkat dari lintasan dan pinggul didorong naik sedikit lebih tinggi dari bahu sehingga titik berat tubuh berpindah ke depan untuk siap melesat."
+            },
+            {
+              topic: "Lari 400 Meter (Peraturan & Lintasan)",
+              q: "Pada garis start lari 400 meter, posisi blok start setiap pelari dibuat berjenjang (lintasan luar berada lebih depan dibanding lintasan dalam). Tujuan pengaturan ini adalah ....",
+              options: [
+                "memberi keuntungan bagi pelari yang berada di lintasan paling luar",
+                "menghindari tabrakan antar-pelari saat berebut masuk ke lintasan satu",
+                "menyamakan jarak tempuh 400 meter bagi semua pelari di setiap lintasan",
+                "memudahkan wasit melihat pelari yang melakukan kesalahan start",
+                "menyesuaikan arah tiupan angin di stadion terbuka"
+              ],
+              k: encodeKey(2),
+              formula: "Prinsip Start Berjenjang (Staggered Start)",
+              steps: "Karena jari-jari kelengkungan lintasan luar lebih besar daripada lintasan dalam, keliling lintasannya lebih panjang. Posisi start dibuat berjenjang agar seluruh pelari menempuh jarak yang sama persis, yaitu 400 meter."
+            },
+            {
+              topic: "Lari 400 Meter (Teknik Dasar)",
+              q: "Saat berlari melewati tikungan lintasan 400 meter dengan kecepatan tinggi, pelari disarankan sedikit mencondongkan badan ke arah kiri (sisi dalam lintasan) untuk ....",
+              options: [
+                "mempermudah melihat posisi pelari lawan di belakangnya",
+                "melawan gaya dorong ke luar tikungan agar tidak keluar jalur",
+                "mengurangi beban kerja otot paha bagian depan",
+                "memperpanjang langkah kaki kanan secara otomatis",
+                "menghemat penggunaan oksigen saat memasuki lintasan lurus"
+              ],
+              k: encodeKey(1),
+              formula: "Teknik Berlari di Tikungan",
+              steps: "Kecepatan tinggi di lintasan melengkung menimbulkan gaya sentrifugal yang menarik tubuh ke arah luar. Mencondongkan badan sedikit ke kiri menjaga tubuh tetap stabil di dalam lintasannya."
+            },
+            {
+              topic: "Lari 400 Meter (Teknik Dasar)",
+              q: "Strategi pengaturan tenaga yang paling tepat dalam nomor lari 400 meter agar pelari tidak kehabisan tenaga sebelum finis adalah ....",
+              options: [
+                "berlari santai pada 300 meter pertama lalu berlari cepat di 100 meter terakhir",
+                "memacu kecepatan penuh sejak awal hingga kelelahan di tikungan kedua",
+                "berlari cepat terkendali di awal, menjaga ritme di tikungan kedua, dan mengerahkan sisa tenaga penuh di 100 meter terakhir",
+                "menahan kecepatan di lintasan lurus dan mempercepat langkah hanya di tikungan",
+                "menyamakan kecepatan dengan pelari di lintasan samping hingga garis finis"
+              ],
+              k: encodeKey(2),
+              formula: "Distribusi Kecepatan (Speed Endurance) 400 m",
+              steps: "Lari 400 meter membutuhkan distribusi kecepatan yang terukur agar penumpukan asam laktat tidak menghentikan langkah sebelum 100 meter terakhir."
+            },
+            {
+              topic: "Lari 400 Meter (Teknik Finis)",
+              q: "Teknik memasuki garis finis yang paling efektif dan dianjurkan dalam lari 400 meter adalah ....",
+              options: [
+                "melompat sejauh mungkin tepat sebelum menyentuh pita finis",
+                "memperlambat kecepatan lari dua meter sebelum garis finis",
+                "membusungkan dada ke depan atau menjatuhkan salah satu bahu ke depan sambil tetap berlari cepat",
+                "mengangkat kedua tangan tinggi ke atas sebagai tanda kemenangan",
+                "menundukkan kepala serendah mungkin sambil menghentikan ayunan lengan"
+              ],
+              k: encodeKey(2),
+              formula: "Teknik Melewati Garis Finis",
+              steps: "Membusungkan dada atau memiringkan salah satu bahu ke depan membuat bagian batang tubuh lebih cepat menyentuh bidang vertikal garis finis tanpa mengurangi laju lari."
+            },
+            {
+              topic: "Lari 400 Meter (Teknik Finis)",
+              q: "Pelari dilarang melakukan gerakan melompat saat hendak menyentuh garis finis karena ....",
+              options: [
+                "melompat akan langsung membatalkan catatan waktu pelari",
+                "gerakan melayang di udara justru memperlambat laju gerak maju tubuh",
+                "garis finis hanya boleh dilewati dengan langkah kaki menyentuh tanah",
+                "melompat berisiko mengganggu konsentrasi pelari di lintasan sebelah",
+                "sensor waktu otomatis tidak dapat merekam tubuh yang melayang"
+              ],
+              k: encodeKey(1),
+              formula: "Alasan Biomekanika Larangan Melompat saat Finis",
+              steps: "Saat tubuh melayang di udara, kaki kehilangan tumpuan dorong pada lintasan sehingga laju horizontal melambat dan pelari berisiko tersusul lawan."
+            },
+            {
+              topic: "Lari 400 Meter (Peraturan Perlombaan)",
+              q: "Dalam peraturan perlombaan atletik, bagian tubuh pelari yang menjadi patokan sah pencatatan waktu saat melewati bidang vertikal garis finis adalah ....",
+              options: [
+                "ujung sepatu kaki depan",
+                "ujung jari tangan yang dijulurkan ke depan",
+                "bagian kepala atau dahi",
+                "bagian batang tubuh (dada atau bahu)",
+                "pinggang bagian samping"
+              ],
+              k: encodeKey(3),
+              formula: "Patokan Bagian Tubuh di Garis Finis (Torso)",
+              steps: "Menurut peraturan resmi atletik, catatan waktu ditentukan saat bagian <strong>batang tubuh (torso: dada atau bahu)</strong> menyentuh bidang vertikal sisi dalam garis finis, bukan kepala, tangan, maupun kaki."
+            },
+            {
+              topic: "Lari 400 Meter (Peraturan Perlombaan)",
+              q: "Ketentuan penggunaan lintasan dalam nomor lari 400 meter perorangan adalah ....",
+              options: [
+                "pelari boleh pindah ke lintasan satu setelah melewati 100 meter pertama",
+                "pelari wajib tetap berada di lintasannya masing-masing dari start hingga finis",
+                "pelari bebas berpindah jalur asalkan tidak menyentuh tubuh lawan",
+                "lintasan satu hanya boleh digunakan oleh pelari yang berada di posisi terdepan",
+                "perpindahan lintasan hanya diizinkan pada lintasan lurus terakhir"
+              ],
+              k: encodeKey(1),
+              formula: "Aturan Full-Lane pada Lari 400 Meter",
+              steps: "Berbeda dengan lari 800 meter, nomor lari 400 meter perorangan dilakukan sepenuhnya di lintasan masing-masing dari awal hingga garis finis."
+            },
+            {
+              topic: "Lari 400 Meter (Peraturan Perlombaan)",
+              q: "Seorang pelari 400 meter menginjak garis putih pembatas lintasan di sebelah kirinya saat melewati tikungan dan mengganggu pelari di jalur tersebut. Keputusan juri lintasan adalah ....",
+              options: [
+                "pelari diberi peringatan lisan setelah perlombaan selesai",
+                "catatan waktu pelari ditambah penalti dua detik",
+                "pelari didiskualifikasi karena memperpendek jarak tempuh dan menghalangi lawan",
+                "perlombaan diulang dari garis start untuk semua peserta",
+                "pelari tetap sah selama tidak terjatuh di lintasan lawan"
+              ],
+              k: encodeKey(2),
+              formula: "Pelanggaran Garis Dalam Tikungan",
+              steps: "Menginjak atau melewati garis pembatas kiri di tikungan membuat jarak tempuh menjadi lebih pendek dari 400 meter dan berisiko menghalangi pelari jalur dalam sehingga berujung <strong>diskualifikasi</strong>."
+            },
+            {
+              topic: "Lari 400 Meter (Peraturan Perlombaan)",
+              q: "Berdasarkan peraturan resmi atletik internasional, konsekuensi bagi pelari 400 meter yang bergerak mendahului bunyi pistol start (curi start) adalah ....",
+              options: [
+                "mendapatkan satu kali kesempatan mengulang start",
+                "dipindahkan ke lintasan paling luar sebagai hukuman",
+                "langsung didiskualifikasi dari perlombaan tersebut",
+                "waktu akhirnya dikurangi satu detik oleh juri",
+                "diperbolehkan tetap berlari tanpa dicatat waktunya"
+              ],
+              k: encodeKey(2),
+              formula: "Aturan False Start (Curi Start) Atletik Modern",
+              steps: "Sesuai regulasi atletik internasional saat ini, pelaku kesalahan start (<em>false start</em>) pada nomor perorangan langsung dikenai <strong>diskualifikasi</strong> tanpa peringatan ulang."
+            },
+            {
+              topic: "Lari 400 Meter (Standar Lintasan)",
+              q: "Jumlah lintasan dan lebar setiap lintasan pada lapangan lari 400 meter standar internasional adalah ....",
+              options: [
+                "6 lintasan dengan lebar masing-masing 1,00 meter",
+                "8 lintasan dengan lebar masing-masing 1,22 meter",
+                "8 lintasan dengan lebar masing-masing 1,50 meter",
+                "10 lintasan dengan lebar masing-masing 1,22 meter",
+                "6 lintasan dengan lebar masing-masing 1,25 meter"
+              ],
+              k: encodeKey(1),
+              formula: "Dimensi Lintasan Atletik Standar Internasional",
+              steps: "Lintasan lari 400 meter standar internasional terdiri atas <strong>8 lintasan</strong> dengan lebar masing-masing lintasan sebesar <strong>1,22 meter</strong> (dibatasi garis putih selebar 5 cm)."
+            },
+            {
+              topic: "Lari 400 Meter (Standar Lintasan)",
+              q: "Bentuk lintasan lari 400 meter standar internasional terdiri atas ....",
+              options: [
+                "empat sisi lurus yang membentuk persegi panjang dengan sudut siku-siku",
+                "lintasan berbentuk lingkaran penuh berdiameter 100 meter",
+                "dua bagian lintasan lurus yang sejajar dan dua bagian tikungan melengkung",
+                "satu lintasan lurus sepanjang 200 meter dan satu tikungan tajam",
+                "dua tikungan tajam dan dua lintasan menanjak di sisi tengah"
+              ],
+              k: encodeKey(2),
+              formula: "Geometri Lintasan Atletik 400 Meter",
+              steps: "Lintasan lari 400 meter berbentuk oval yang tersusun dari <strong>dua lintasan lurus sejajar</strong> dan <strong>dua tikungan melengkung</strong> dengan total panjang keliling lintasan terdalam 400 meter."
+            },
+            {
+              topic: "Atletik (Nomor Perlombaan)",
+              q: "Cabang olahraga atletik terbagi menjadi beberapa kelompok nomor perlombaan. Lari 400 meter dan lempar lembing secara berurutan termasuk ke dalam nomor ....",
+              options: [
+                "jalan dan lompat",
+                "lari dan lempar",
+                "lompat dan tolak",
+                "lari dan lompat",
+                "jalan dan lempar"
+              ],
+              k: encodeKey(1),
+              formula: "Empat Nomor Cabang Atletik (Jalan, Lari, Lompat, Lempar)",
+              steps: "Cabang olahraga atletik meliputi empat kelompok nomor: jalan cepat, lari (termasuk lari 400 m), lompat, dan lempar (termasuk lempar lembing)."
+            }
+          ]
+        },
+
+        // KELOMPOK 2: Lempar Lembing — Teknik Dasar, Ukuran & Peraturan (18 Soal)
+        {
+          groupId: "lempar-lembing",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Lempar Lembing (Konsep & Tujuan)",
+              q: "Tujuan utama dalam perlombaan cabang olahraga lempar lembing adalah ....",
+              options: [
+                "menancapkan lembing tepat di tengah lingkaran sasaran",
+                "melemparkan lembing setinggi mungkin melewati mistar pembatas",
+                "melemparkan lembing sejauh mungkin ke dalam sektor pendaratan dengan teknik yang sah",
+                "memutar badan secepat mungkin sebelum melepaskan lembing",
+                "menjatuhkan lembing dalam posisi mendatar di area lapangan"
+              ],
+              k: encodeKey(2),
+              formula: "Tujuan Utama Nomor Lempar Lembing",
+              steps: "Seperti nomor lempar lainnya, tujuan utama lempar lembing adalah menghasilkan jarak lemparan horizontal sejauh mungkin di dalam sektor pendaratan sesuai peraturan."
+            },
+            {
+              topic: "Lempar Lembing (Teknik Pegangan)",
+              q: "Teknik memegang lembing cara Amerika dilakukan dengan posisi jari ....",
+              options: [
+                "ibu jari dan jari telunjuk bertemu melingkar di belakang tepi lilitan tali pegangan",
+                "ibu jari dan jari tengah bertemu di belakang lilitan, sedangkan jari telunjuk lurus di bawah batang lembing",
+                "lembing dijepit di antara jari telunjuk dan jari tengah di belakang lilitan",
+                "kelima jari menggenggam erat bagian tengah batang kayu atau logam lembing",
+                "jari kelingking dan jari manis menahan bagian pangkal belakang lembing"
+              ],
+              k: encodeKey(0),
+              formula: "Ciri Pegangan Cara Amerika (American Grip)",
+              steps: "Pada cara Amerika, <strong>ibu jari dan jari telunjuk</strong> bertemu tepat di tepi belakang lilitan tali pegangan, sementara ketiga jari lainnya melingkari lilitan."
+            },
+            {
+              topic: "Lempar Lembing (Teknik Pegangan)",
+              q: "Perbedaan utama antara pegangan lembing cara Finlandia dengan cara Amerika terletak pada posisi jari telunjuk, yaitu pada cara Finlandia ....",
+              options: [
+                "jari telunjuk melingkar rapat di atas ibu jari",
+                "jari telunjuk diluruskan memanjang searah batang lembing di bagian bawah",
+                "jari telunjuk menjepit batang lembing bersama jari manis",
+                "jari telunjuk ditekuk menempel pada ujung mata lembing",
+                "jari telunjuk tidak menyentuh bagian lilitan maupun batang lembing"
+              ],
+              k: encodeKey(1),
+              formula: "Ciri Pegangan Cara Finlandia (Finnish Grip)",
+              steps: "Pada cara Finlandia, ibu jari dan jari tengah bertemu di belakang lilitan, sedangkan <strong>jari telunjuk diluruskan memanjang</strong> di bawah batang lembing untuk membantu mengarahkan lemparan."
+            },
+            {
+              topic: "Lempar Lembing (Teknik Pegangan)",
+              q: "Cara memegang lembing dengan menjepitkan batang lembing di antara jari telunjuk dan jari tengah tepat di belakang lilitan tali disebut gaya ....",
+              options: [
+                "Amerika",
+                "Finlandia",
+                "Tang (Menjepit)",
+                "Eropa Timur",
+                "Silang"
+              ],
+              k: encodeKey(2),
+              formula: "Ciri Pegangan Cara Tang / Menjepit (Fork Grip)",
+              steps: "Gaya Tang atau menjepit (<em>fork grip</em>) memposisikan batang lembing terjepit di antara <strong>jari telunjuk dan jari tengah</strong> di belakang lilitan tali."
+            },
+            {
+              topic: "Lempar Lembing (Teknik Pegangan)",
+              q: "Fungsi menempatkan jari telunjuk lurus di bawah batang lembing pada teknik pegangan Finlandia adalah ....",
+              options: [
+                "mengurangi gesekan udara pada bagian ekor lembing",
+                "menahan beban lembing agar tidak merosot saat berlari cepat",
+                "membantu mengarahkan dan menjaga kestabilan ujung lembing saat dilepaskan",
+                "mempermudah pelempar memutar lembing di udara seperti baling-baling",
+                "mencegah cedera pada pergelangan tangan setelah melempar"
+              ],
+              k: encodeKey(2),
+              formula: "Fungsi Jari Telunjuk pada Pegangan Finlandia",
+              steps: "Jari telunjuk yang lurus di bawah batang lembing berperan sebagai pengarah agar sudut luncur mata lembing tetap stabil saat terlepas dari tangan."
+            },
+            {
+              topic: "Lempar Lembing (Teknik Awalan)",
+              q: "Sikap membawa lembing di atas bahu yang benar saat melakukan lari awalan adalah ....",
+              options: [
+                "lengan lurus kaku ke belakang dengan mata lembing menghadap ke tanah",
+                "siku ditekuk mengarah ke depan, telapak tangan menghadap ke atas, dan mata lembing sejajar bahu",
+                "lembing dipegang di depan dada dengan kedua tangan hingga mendekati garis lempar",
+                "siku diangkat lebih tinggi dari kepala dengan mata lembing mengarah tegak lurus ke atas",
+                "lembing dibawa di samping pinggang sambil mengayunkan lengan dengan bebas"
+              ],
+              k: encodeKey(1),
+              formula: "Sikap Membawa Lembing di Atas Bahu",
+              steps: "Membawa lembing di atas bahu dengan telapak tangan menghadap ke atas menjaga otot bahu tetap rileks sehingga lengan mudah ditarik lurus ke belakang menjelang lemparan."
+            },
+            {
+              topic: "Lempar Lembing (Teknik Awalan)",
+              q: "Pada tahap akhir awalan sebelum melempar lembing, atlet melakukan gerakan langkah silang (cross step). Tujuan gerakan ini adalah ....",
+              options: [
+                "memperlambat kecepatan lari agar tubuh berhenti sebelum garis batas",
+                "memindahkan lembing dari tangan kiri ke tangan kanan secara cepat",
+                "membuat badan condong ke belakang sehingga tarikan lengan lebih panjang dan bertenaga",
+                "mengecoh juri lapangan mengenai arah jatuhnya lembing",
+                "menjaga pandangan tetap tertuju ke bawah garis lintasan"
+              ],
+              k: encodeKey(2),
+              formula: "Fungsi Langkah Silang (Cross Step)",
+              steps: "Langkah silang menempatkan kaki lebih dulu di depan pusat massa tubuh sehingga badan bagian atas condong ke belakang dan rentang tarikan lengan menjadi maksimal."
+            },
+            {
+              topic: "Lempar Lembing (Teknik Melempar)",
+              q: "Sudut pelepasan lembing yang paling ideal agar lembing dapat meluncur jauh dengan hambatan udara yang seimbang adalah sekitar ....",
+              options: [
+                "10° – 15°",
+                "30° – 40°",
+                "60° – 70°",
+                "75° – 85°",
+                "90° tegak lurus"
+              ],
+              k: encodeKey(1),
+              formula: "Sudut Ideal Pelepasan Lembing (30° – 40°)",
+              steps: "Sudut pelepasan sekitar <strong>30°–40°</strong> memberikan lintasan parabola terbaik dengan dorongan ke depan dan gaya angkat udara yang seimbang."
+            },
+            {
+              topic: "Lempar Lembing (Gerakan Lanjutan)",
+              q: "Gerakan lanjutan (follow through) yang wajib dilakukan segera setelah lembing terlepas dari tangan adalah ....",
+              options: [
+                "langsung duduk di lintasan untuk menahan laju tubuh",
+                "melangkahkan kaki belakang ke depan untuk mengerem tubuh agar tidak melewati garis batas lemparan",
+                "melompat ke depan melewati garis lengkung pembatas",
+                "membalikkan badan membelakangi sektor lemparan sebelum lembing jatuh",
+                "berlari keluar melalui bagian depan garis batas lemparan"
+              ],
+              k: encodeKey(1),
+              formula: "Fungsi Gerakan Lanjutan (Follow Through)",
+              steps: "Melangkahkan kaki kanan (kaki belakang) ke depan setelah melempar berfungsi mengerem momentum laju tubuh agar kaki tidak menginjak atau melewati garis lengkung batas lemparan."
+            },
+            {
+              topic: "Lempar Lembing (Analisis Kesalahan)",
+              q: "Ketika dilemparkan, lembing melambung terlalu tinggi ke atas lalu jatuh menukik tajam pada jarak yang sangat dekat. Kesalahan teknis yang paling mungkin terjadi adalah ....",
+              options: [
+                "sudut pelepasan lembing terlalu besar (terlalu mendongak ke atas)",
+                "awalan lari dilakukan terlalu lambat",
+                "pelempar menggunakan pegangan cara Tang",
+                "kaki tumpu terlalu kuat menahan laju badan",
+                "mata lembing diarahkan terlalu menukik ke tanah saat awalan"
+              ],
+              k: encodeKey(0),
+              formula: "Dampak Sudut Lemparan Terlalu Besar",
+              steps: "Sudut pelepasan yang terlalu besar membuat permukaan bawah lembing menahan angin secara berlebihan sehingga lembing naik vertikal lalu jatuh dekat."
+            },
+            {
+              topic: "Lempar Lembing (Analisis Kesalahan)",
+              q: "Urutan gerak tenaga yang benar saat melempar lembing dimulai dari tolakan kaki, putaran pinggul, diikuti dada/bahu, dan terakhir lecutan lengan. Jika lengan sudah ditarik ke depan mendahului pinggul dan bahu, akibatnya adalah ....",
+              options: [
+                "lembing akan meluncur lebih cepat dan jauh",
+                "daya dorong dari otot besar tubuh hilang sehingga lemparan menjadi lemah",
+                "sudut lemparan otomatis menjadi 35 derajat",
+                "keseimbangan tubuh menjadi lebih stabil setelah melempar",
+                "ujung lembing pasti menancap sempurna di tanah"
+              ],
+              k: encodeKey(1),
+              formula: "Rantai Kinetik Gerak Melempar",
+              steps: "Tenaga lemparan berasal dari otot-otot besar tungkai, pinggul, dan batang tubuh sebelum disalurkan ke lengan. Mendahulukan lengan memutus rantai tenaga tersebut sehingga lemparan lemah dan berisiko mencederai bahu."
+            },
+            {
+              topic: "Lempar Lembing (Ukuran Standar)",
+              q: "Ukuran berat minimal dan panjang lembing standar internasional untuk atlet kategori putra adalah ....",
+              options: [
+                "berat 600 gram dan panjang 2,20 – 2,30 meter",
+                "berat 700 gram dan panjang 2,40 – 2,50 meter",
+                "berat 800 gram dan panjang 2,60 – 2,70 meter",
+                "berat 900 gram dan panjang 2,80 – 2,90 meter",
+                "berat 1.000 gram dan panjang 3,00 meter"
+              ],
+              k: encodeKey(2),
+              formula: "Spesifikasi Lembing Putra Standar Internasional",
+              steps: "Lembing resmi untuk kategori putra memiliki berat minimal <strong>800 gram</strong> dengan panjang keseluruhan <strong>2,60 – 2,70 meter</strong>."
+            },
+            {
+              topic: "Lempar Lembing (Ukuran Standar)",
+              q: "Ukuran berat minimal dan panjang lembing standar internasional untuk atlet kategori putri adalah ....",
+              options: [
+                "berat 500 gram dan panjang 2,00 – 2,10 meter",
+                "berat 600 gram dan panjang 2,20 – 2,30 meter",
+                "berat 700 gram dan panjang 2,30 – 2,40 meter",
+                "berat 800 gram dan panjang 2,60 – 2,70 meter",
+                "berat 400 gram dan panjang 1,90 – 2,00 meter"
+              ],
+              k: encodeKey(1),
+              formula: "Spesifikasi Lembing Putri Standar Internasional",
+              steps: "Lembing resmi untuk kategori putri memiliki berat minimal <strong>600 gram</strong> dengan panjang keseluruhan <strong>2,20 – 2,30 meter</strong>."
+            },
+            {
+              topic: "Lempar Lembing (Peraturan Perlombaan)",
+              q: "Sebuah lemparan dalam perlombaan lempar lembing dinyatakan sah oleh juri apabila ....",
+              options: [
+                "lembing jatuh di luar garis sektor tetapi ujungnya menancap dalam",
+                "bagian ekor lembing menyentuh tanah terlebih dahulu di dalam sektor",
+                "lembing jatuh mendatar rata dengan permukaan tanah di dalam sektor",
+                "ujung atau mata lembing menyentuh tanah lebih dulu di dalam area sektor lemparan",
+                "lembing patah di udara sebelum menyentuh tanah"
+              ],
+              k: encodeKey(3),
+              formula: "Syarat Sah Pendaratan Lembing",
+              steps: "Lemparan dinyatakan sah apabila <strong>ujung/mata lembing menyentuh tanah lebih dulu</strong> daripada bagian batang lainnya dan titik jatuhnya berada di dalam garis batas sektor."
+            },
+            {
+              topic: "Lempar Lembing (Peraturan Perlombaan)",
+              q: "Seorang peserta melempar lembing dengan jarak sangat jauh dan ujung lembing menancap tepat di tengah sektor. Namun, juri mengangkat bendera merah (tidak sah) karena ....",
+              options: [
+                "pelempar menggunakan gaya pegangan Amerika",
+                "kaki pelempar menginjak garis lengkung batas lemparan sebelum lembing menyentuh tanah",
+                "lembing tidak menancap tegak lurus 90 derajat di tanah",
+                "pelempar berteriak keras saat melepaskan lembing",
+                "jarak lemparan melebihi rekor perlombaan sebelumnya"
+              ],
+              k: encodeKey(1),
+              formula: "Pelanggaran Garis Batas Lemparan (Foul)",
+              steps: "Bendera merah menandakan lemparan tidak sah (<em>foul</em>). Salah satu penyebab utamanya adalah kaki pelempar menginjak atau melewati garis lengkung batas lemparan."
+            },
+            {
+              topic: "Lempar Lembing (Peraturan Perlombaan)",
+              q: "Peraturan yang benar bagi atlet setelah melepaskan lembing dan menjaga keseimbangan di lintasan awalan adalah ....",
+              options: [
+                "boleh langsung berjalan keluar melewati depan garis batas lemparan",
+                "wajib menunggu hingga lembing menyentuh tanah, lalu keluar melewati belakang garis batas samping",
+                "harus tetap diam di tempat sampai juri selesai mengukur jarak lemparan",
+                "boleh berlari mengejar lembing untuk menunjukkan titik jatuhnya kepada juri",
+                "keluar dari lintasan dengan melompati garis lengkung batas depan"
+              ],
+              k: encodeKey(1),
+              formula: "Aturan Meninggalkan Lintasan Lempar Lembing",
+              steps: "Atlet tidak boleh meninggalkan lintasan sebelum lembing menyentuh tanah, dan saat keluar wajib melalui bagian <strong>belakang garis batas samping</strong>."
+            },
+            {
+              topic: "Lempar Lembing (Peraturan Lapangan)",
+              q: "Garis tepi kanan dan kiri sektor pendaratan lempar lembing standar internasional ditarik dari titik pusat lengkungan hingga membentuk sudut sebesar ....",
+              options: [
+                "15 derajat",
+                "29 derajat",
+                "45 derajat",
+                "60 derajat",
+                "90 derajat"
+              ],
+              k: encodeKey(1),
+              formula: "Sudut Sektor Pendaratan Lempar Lembing",
+              steps: "Sektor pendaratan lempar lembing memiliki sudut bukaan sekitar <strong>29 derajat</strong> yang ditarik dari titik pusat lengkungan garis lempar."
+            },
+            {
+              topic: "Lempar Lembing (Peraturan Perlombaan)",
+              q: "Bagian pada lembing yang wajib dipegang oleh pelempar saat melakukan lemparan yang sah adalah ....",
+              options: [
+                "bagian ekor belakang lembing",
+                "bagian depan tepat di belakang mata lembing",
+                "bagian lilitan tali pegangan yang berada di titik pusat berat lembing",
+                "bagian mana saja asalkan menggunakan satu tangan",
+                "bagian ujung mata lembing saat awalan"
+              ],
+              k: encodeKey(2),
+              formula: "Aturan Bagian Pegangan Lembing (Grip)",
+              steps: "Peraturan mewajibkan pelempar memegang lembing pada <strong>bagian lilitan tali pegangan</strong> yang terletak di titik pusat gravitasi lembing."
+            }
+          ]
+        },
+
+        // KELOMPOK 3: Senam Lantai Kelas XII — Roll Depan, Roll Belakang, Meroda, Lompat Harimau, Roll Kip, Round Off & Peraturan (16 Soal)
+        {
+          groupId: "senam-lantai",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Senam Lantai (Keselamatan & Alat)",
+              q: "Penggunaan matras sebagai alas utama dalam latihan maupun perlombaan senam lantai bertujuan untuk ....",
+              options: [
+                "membatasi ruang gerak peserta agar tidak berpindah tempat",
+                "meredam benturan tubuh dengan lantai dan mencegah cedera kepala maupun tulang belakang",
+                "memudahkan pesenam berlari lebih cepat sebelum melompat",
+                "menyerap keringat agar lantai gedung tidak menjadi licin",
+                "menambah daya pantul tinggi seperti trampolin"
+              ],
+              k: encodeKey(1),
+              formula: "Fungsi Utama Matras Senam Lantai",
+              steps: "Senam lantai melibatkan banyak gerakan berguling, bertumpu terbalik, dan mendarat sehingga matras wajib digunakan untuk meredam benturan serta mencegah cedera."
+            },
+            {
+              topic: "Senam Lantai (Roll Depan)",
+              q: "Saat melakukan gerakan roll depan (guling depan) dari sikap jongkok, bagian tubuh pertama yang menyentuh matras setelah kedua telapak tangan bertumpu adalah ....",
+              options: [
+                "ubun-ubun atau kepala bagian atas",
+                "dahi bagian depan",
+                "tengkuk atau pundak bagian belakang",
+                "pinggang bagian tengah",
+                "tulang ekor"
+              ],
+              k: encodeKey(2),
+              formula: "Urutan Tumpuan Roll Depan",
+              steps: "Dengan menundukkan kepala hingga dagu menyentuh dada, bagian yang menyentuh matras setelah kedua tangan adalah <strong>tengkuk/pundak bagian belakang</strong>, bukan kepala bagian atas."
+            },
+            {
+              topic: "Senam Lantai (Roll Depan)",
+              q: "Seorang siswa sering terjatuh miring ke samping dan merasa nyeri di bagian atas kepala saat berlatih roll depan. Kesalahan mendasar yang dilakukan siswa tersebut adalah ....",
+              options: [
+                "kedua lutut ditekuk terlalu rapat ke dada saat berguling",
+                "kepala tidak ditundukkan sehingga dagu tidak menempel ke dada dan tumpuan bertumpu pada ubun-ubun",
+                "kedua telapak tangan dibuka selebar bahu di atas matras",
+                "gerakan berakhir dalam posisi jongkok sambil meluruskan lengan ke depan",
+                "pandangan diarahkan ke pusar saat mulai menggulingkan badan"
+              ],
+              k: encodeKey(1),
+              formula: "Kesalahan Umum Roll Depan",
+              steps: "Jika dagu tidak menempel ke dada, ubun-ubun akan membentur matras dan menghambat putaran punggung sehingga badan mudah terguling miring ke samping."
+            },
+            {
+              topic: "Senam Lantai (Roll Belakang)",
+              q: "Posisi kedua tangan yang benar sebagai persiapan tumpuan saat melakukan gerakan roll belakang (guling belakang) adalah ....",
+              options: [
+                "diluruskan ke depan sejajar bahu",
+                "diletakkan di samping telinga dengan telapak tangan menghadap ke atas dan ibu jari mengarah ke telinga",
+                "bertumpu di belakang pinggul dengan jari-jari mengarah ke belakang",
+                "disilangkan di depan dada untuk melindungi leher",
+                "memegang kedua pergelangan kaki hingga badan berguling penuh"
+              ],
+              k: encodeKey(1),
+              formula: "Posisi Tangan Persiapan Roll Belakang",
+              steps: "Telapak tangan diletakkan di samping telinga menghadap ke atas agar saat punggung dan tengkuk berguling ke belakang, kedua telapak tangan langsung menempel pada matras untuk menolak badan."
+            },
+            {
+              topic: "Senam Lantai (Roll Belakang)",
+              q: "Pada gerakan roll belakang, dorongan kuat kedua telapak tangan ke arah matras dilakukan tepat ketika ....",
+              options: [
+                "pantat baru saja menyentuh matras di awal gerakan",
+                "tengkuk dan pundak menyentuh matras serta kedua lutut mendekati wajah",
+                "kedua kaki sudah berdiri tegak di atas matras",
+                "badan masih berada dalam posisi berdiri membelakangi matras",
+                "kepala mendongak jauh ke belakang untuk melihat arah mendarat"
+              ],
+              k: encodeKey(1),
+              formula: "Saat Tolakan Tangan pada Roll Belakang",
+              steps: "Tolakan kedua tangan dilakukan saat titik berat tubuh berada di atas pundak/tengkuk sehingga pinggul terangkat melewati kepala dan mendarat mulus pada posisi jongkok."
+            },
+            {
+              topic: "Senam Lantai (Roll Kip)",
+              q: "Perbedaan utama antara gerakan roll depan biasa dengan roll kip (guling lenting) terletak pada ....",
+              options: [
+                "arah gerakan yang berlawanan ke belakang",
+                "posisi awal yang harus dimulai dengan berlari sejauh 10 meter",
+                "adanya lecutan kedua kaki ke depan atas yang dibantu tolakan kuat kedua tangan hingga badan melayang dan mendarat berdiri",
+                "penggunaan alat bantu peti lompat setinggi satu meter",
+                "pendaratan yang wajib dilakukan dengan posisi tidur telentang"
+              ],
+              k: encodeKey(2),
+              formula: "Ciri Khas Gerakan Roll Kip (Guling Lenting)",
+              steps: "Roll kip menggabungkan gerakan berguling setengah badan ke depan dengan <strong>lecutan kedua kaki ke depan atas</strong> serta tolakan tangan hingga badan melenting mendarat berdiri."
+            },
+            {
+              topic: "Senam Lantai (Roll Kip)",
+              q: "Saat berlatih roll kip, badan seorang siswa tidak mau melenting ke atas melainkan hanya terjatuh duduk di matras. Penyebab utama kegagalan tersebut adalah ....",
+              options: [
+                "lecutan kedua kaki dilakukan terlambat atau kurang kuat ke arah depan atas",
+                "kedua tangan menolak matras terlalu cepat saat tengkuk menempel",
+                "dagu menempel rapat ke dada saat memulai gulingan",
+                "kedua lutut diluruskan sebelum badan melayang",
+                "sikap akhir dilakukan dengan kedua lengan lurus ke atas"
+              ],
+              k: encodeKey(0),
+              formula: "Kunci Keberhasilan Lecutan Roll Kip",
+              steps: "Daya angkat roll kip berasal dari perpaduan lecutan cepat kedua tungkai ke depan atas (sudut sekitar 45°) bersamaan dengan tolakan kedua tangan."
+            },
+            {
+              topic: "Senam Lantai (Meroda)",
+              q: "Urutan tumpuan anggota tubuh yang benar saat melakukan gerakan meroda (cartwheel) ke arah kiri adalah ....",
+              options: [
+                "kedua tangan bersamaan – kedua kaki bersamaan",
+                "tangan kanan – tangan kiri – kaki kiri – kaki kanan",
+                "tangan kiri – tangan kanan – kaki kanan – kaki kiri",
+                "kaki kiri – kaki kanan – tangan kiri – tangan kanan",
+                "kepala – tangan kiri – tangan kanan – kedua kaki"
+              ],
+              k: encodeKey(2),
+              formula: "Urutan Tumpuan Gerak Meroda ke Kiri",
+              steps: "Gerakan meroda memutar tubuh menyamping secara berurutan satu per satu. Jika mengarah ke kiri, urutan tumpuannya adalah: <strong>tangan kiri &rarr; tangan kanan &rarr; kaki kanan &rarr; kaki kiri</strong>."
+            },
+            {
+              topic: "Senam Lantai (Lompat Harimau)",
+              q: "Rangkaian gerakan yang benar pada teknik lompat harimau (tiger sprong) setelah melakukan tolakan kedua kaki adalah ....",
+              options: [
+                "melayang dengan badan membusur, menumpukan kedua telapak tangan di matras, lalu langsung melakukan roll depan",
+                "berputar menyamping 180 derajat di udara lalu mendarat dengan satu kaki",
+                "melompat setinggi mungkin lalu mendarat dengan posisi duduk bersila",
+                "bertumpu dengan kepala di matras lalu melentingkan kaki ke belakang",
+                "mendarat dengan kedua tumit kaki terlebih dahulu tanpa menekuk siku"
+              ],
+              k: encodeKey(0),
+              formula: "Tahapan Gerak Lompat Harimau",
+              steps: "Lompat harimau diawali loncatan melayang ke depan seperti harimau menerkam, dilanjutkan tumpuan kedua telapak tangan yang menekuk siku untuk meredam jatuhan, lalu berguling ke depan (roll depan)."
+            },
+            {
+              topic: "Senam Lantai (Lompat Harimau)",
+              q: "Sikap pendaratan yang benar setelah menyelesaikan rangkaian gerak lompat harimau agar terhindar dari cedera adalah ....",
+              options: [
+                "mendarat dengan satu kaki terlebih dahulu sambil meluruskan lutut kaku",
+                "kedua kaki mendarat bersamaan dengan lutut sedikit ditekuk (mengeper) dan kedua lengan diluruskan ke depan",
+                "menjatuhkan badan ke depan langsung ke posisi tidur tengkurap",
+                "mendarat dengan bagian tumit kaki tanpa menekuk persendian",
+                "berhenti mendadak dengan posisi badan membungkuk ke belakang"
+              ],
+              k: encodeKey(1),
+              formula: "Prinsip Pendaratan Mengeper",
+              steps: "Mendarat dengan kedua kaki bersamaan dan lutut sedikit ditekuk (<em>mengeper</em>) berfungsi meredam tekanan pada persendian kaki serta menjaga keseimbangan tubuh."
+            },
+            {
+              topic: "Senam Lantai (Round Off)",
+              q: "Gerakan senam lantai yang diawali dengan lari awalan, bertumpu pada kedua tangan secara bergantian sambil memutar badan 180 derajat di udara, lalu mendarat dengan kedua kaki bersamaan menghadap ke arah datangnya lari disebut ....",
+              options: [
+                "roll kip",
+                "meroda",
+                "round off",
+                "lompat harimau",
+                "roll belakang"
+              ],
+              k: encodeKey(2),
+              formula: "Definisi Gerak Round Off",
+              steps: "<strong>Round off</strong> menyerupai gerakan meroda, tetapi pada fase melayang tubuh diputar 180 derajat sehingga pesenam mendarat dengan <strong>kedua kaki bersamaan menghadap ke arah semula</strong>."
+            },
+            {
+              topic: "Senam Lantai (Round Off)",
+              q: "Perbedaan mendasar antara gerakan meroda dengan round off terletak pada fase akhir gerakannya, yaitu pada round off ....",
+              options: [
+                "pendaratan dilakukan satu kaki demi satu kaki menghadap ke samping",
+                "kedua kaki dirapatkan di udara dan mendarat bersamaan sambil memutar arah hadap badan 180 derajat",
+                "gerakan diakhiri dengan posisi tidur telentang di atas matras",
+                "tumpuan hanya menggunakan satu tangan dari awal hingga akhir",
+                "tidak memerlukan tolakan tangan saat kaki turun ke matras"
+              ],
+              k: encodeKey(1),
+              formula: "Perbedaan Meroda vs. Round Off",
+              steps: "Meroda mendarat satu kaki per satu dengan arah hadap tetap menyamping, sedangkan <strong>round off</strong> merapatkan kedua kaki di udara untuk mendarat bersamaan sekaligus mengubah momentum gerak maju menjadi tolakan ke atas/belakang."
+            },
+            {
+              topic: "Senam Lantai (Peraturan Perlombaan)",
+              q: "Ukuran standar area matras yang digunakan dalam perlombaan resmi senam lantai internasional adalah ....",
+              options: [
+                "persegi panjang berukuran 6 meter x 12 meter",
+                "persegi berukuran 10 meter x 10 meter",
+                "persegi berukuran 12 meter x 12 meter",
+                "lingkaran berdiameter 14 meter",
+                "persegi panjang berukuran 8 meter x 16 meter"
+              ],
+              k: encodeKey(2),
+              formula: "Dimensi Area Matras Perlombaan Senam Lantai",
+              steps: "Perlombaan senam lantai resmi dilaksanakan di atas matras berbentuk persegi berukuran <strong>12 meter x 12 meter</strong> dengan zona pengaman di sekelilingnya."
+            },
+            {
+              topic: "Senam Lantai (Peraturan Perlombaan)",
+              q: "Selama tampil dalam perlombaan senam lantai, pesenam wajib melakukan seluruh rangkaian gerakannya di dalam area matras 12 x 12 meter. Jika kaki atau tangan pesenam menginjak keluar garis batas putih matras, konsekuensinya adalah ....",
+              options: [
+                "penampilan langsung dihentikan dan pesenam didiskualifikasi",
+                "pesenam harus mengulang gerakannya dari awal",
+                "nilai akhir pesenam akan dikurangi (penalti) oleh juri",
+                "durasi waktu tampil ditambah 10 detik",
+                "tidak berpengaruh pada nilai selama pesenam tidak terjatuh"
+              ],
+              k: encodeKey(2),
+              formula: "Aturan Batas Garis Area Senam Lantai",
+              steps: "Keluar dari garis batas 12 x 12 meter tidak menyebabkan diskualifikasi, tetapi juri garis akan memberikan <strong>pengurangan poin (penalti)</strong> pada skor akhir pesenam."
+            },
+            {
+              topic: "Senam Lantai (Peraturan Perlombaan)",
+              q: "Batas waktu durasi penampilan rangkaian senam lantai dalam kejuaraan resmi untuk kategori putra dan putri adalah ....",
+              options: [
+                "putra 30–40 detik dan putri 40–50 detik",
+                "putra 50–70 detik dan putri 70–90 detik",
+                "putra 90–120 detik dan putri 60–80 detik",
+                "putra dan putri sama-sama maksimal 45 detik",
+                "tidak memiliki batas waktu selama gerakan belum selesai"
+              ],
+              k: encodeKey(1),
+              formula: "Durasi Waktu Perlombaan Senam Lantai",
+              steps: "Dalam kejuaraan resmi, rangkaian senam lantai kategori putra berdurasi <strong>50–70 detik</strong> (tanpa musik), sedangkan kategori putri berdurasi <strong>70–90 detik</strong> (diiringi musik instrumental)."
+            },
+            {
+              topic: "Senam Lantai (Sistem Penilaian)",
+              q: "Penilaian juri dalam perlombaan senam lantai pada umumnya didasarkan pada dua komponen utama, yaitu ....",
+              options: [
+                "kecepatan berlari dan kekuatan otot lengan",
+                "tinggi badan pesenam dan warna seragam yang dipakai",
+                "tingkat kesulitan rangkaian gerakan dan kerapian/kesempurnaan teknik pelaksanaan",
+                "jumlah gerakan berguling dan kerasnya suara musik pengiring",
+                "lamanya waktu pesenam diam di tengah matras tanpa bergerak"
+              ],
+              k: encodeKey(2),
+              formula: "Komponen Penilaian Senam Lantai",
+              steps: "Penilaian senam lantai menggabungkan skor <strong>tingkat kesulitan gerakan</strong> (<em>Difficulty</em>) dan skor <strong>kerapian serta ketepatan teknik pelaksanaan</strong> (<em>Execution</em>)."
+            }
+          ]
+        }
+      ];
+
+      // Fisher-Yates Shuffle dasar
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
+        }
+        return arr;
+      }
+
+      // Acak seluruh soal lintas kelompok tanpa ada dua materi yang sama berturut-turut + acak pilihan PG (A-E)
+      function prepareQuizData(groups) {
+        const pools = groups.map(function (grp) {
+          return {
+            groupId: grp.groupId,
+            items: grp.shuffleWithin ? shuffleArray(grp.items) : grp.items.slice()
+          };
+        });
+
+        const totalItems = pools.reduce(function (sum, p) { return sum + p.items.length; }, 0);
+        const flattenedQuestions = [];
+        let lastGroupId = null;
+
+        while (flattenedQuestions.length < totalItems) {
+          const remainingTotal = totalItems - flattenedQuestions.length;
+          const activePools = pools.filter(function (p) { return p.items.length > 0; });
+
+          // Cek apakah ada kelompok yang mendominasi sisa soal agar tidak terjebak di akhir
+          let forcedPool = null;
+          for (let i = 0; i < activePools.length; i++) {
+            if (activePools[i].items.length > Math.floor(remainingTotal / 2) && activePools[i].groupId !== lastGroupId) {
+              forcedPool = activePools[i];
+              break;
+            }
+          }
+
+          let chosenPool = forcedPool;
+          if (!chosenPool) {
+            let candidates = activePools.filter(function (p) { return p.groupId !== lastGroupId; });
+            if (candidates.length === 0) candidates = activePools;
+            const randomIdx = Math.floor(Math.random() * candidates.length);
+            chosenPool = candidates[randomIdx];
+          }
+
+          flattenedQuestions.push(chosenPool.items.pop());
+          lastGroupId = chosenPool.groupId;
+        }
+
+        return flattenedQuestions.map(function (item) {
+          const origCorrectIdx = decodeKey(item.k);
+          const pairedOptions = item.options.map(function (optText, idx) {
+            return {
+              text: optText,
+              isCorrect: idx === origCorrectIdx
+            };
+          });
+          const shuffledOptions = shuffleArray(pairedOptions);
+          const newCorrectIdx = shuffledOptions.findIndex(function (opt) {
+            return opt.isCorrect;
+          });
+
+          return {
+            topic: item.topic,
+            passageKey: item.passageKey || null,
+            q: item.q,
+            options: shuffledOptions.map(function (opt) { return opt.text; }),
+            k: encodeKey(newCorrectIdx),
+            formula: item.formula,
+            steps: item.steps
+          };
+        });
+      }
+
+      let questions = prepareQuizData(questionGroups);
+      const letters = ["A", "B", "C", "D", "E"];
+      let currentIndex = 0;
+      let userAnswers = new Array(questions.length).fill(null);
+      let revealedQuestions = new Array(questions.length).fill(false);
+      let isSubmitted = false;
+      let studyMode = false;
+
+      const elWelcomePopup = document.getElementById("welcomePopup");
+      const elBtnClosePopup = document.getElementById("btnClosePopup");
+      const elBtnStartQuiz = document.getElementById("btnStartQuiz");
+      const elBtnOpenDonate = document.getElementById("btnOpenDonate");
+
+      const elResultScreen = document.getElementById("resultScreen");
+      const elQuizMainGrid = document.getElementById("quizMainGrid");
+      const elMobileToolbar = document.getElementById("mobileToolbar");
+
+      const elQuestionBadge = document.getElementById("questionBadge");
+      const elQuestionTopic = document.getElementById("questionTopic");
+      const elPassageBox = document.getElementById("passageBox");
+      const elPassageTitle = document.getElementById("passageTitle");
+      const elPassageBody = document.getElementById("passageBody");
+      const elQuestionText = document.getElementById("questionText");
+      const elOptionsList = document.getElementById("optionsList");
+      const elFinishPrompt = document.getElementById("finishPrompt");
+      const elFinishPromptText = document.getElementById("finishPromptText");
+      const elBtnPromptSeeScore = document.getElementById("btnPromptSeeScore");
+
+      const elExplanationBox = document.getElementById("explanationBox");
+      const elFormulaText = document.getElementById("formulaText");
+      const elExplanationSteps = document.getElementById("explanationSteps");
+      const elNavGrid = document.getElementById("navGrid");
+
+      const elProgressFill = document.getElementById("progressFill");
+      const elAnsweredLabel = document.getElementById("answeredLabel");
+      const elPercentLabel = document.getElementById("percentLabel");
+      const elMobileProgressFill = document.getElementById("mobileProgressFill");
+      const elMobileAnsweredLabel = document.getElementById("mobileAnsweredLabel");
+      const elMobilePercentLabel = document.getElementById("mobilePercentLabel");
+
+      const elBtnPrev = document.getElementById("btnPrev");
+      const elBtnNext = document.getElementById("btnNext");
+      const elBtnNextLabel = document.getElementById("btnNextLabel");
+      const elBtnCheckSingle = document.getElementById("btnCheckSingle");
+      const elBtnToggleStudy = document.getElementById("btnToggleStudy");
+      const elStudyBtnLabel = document.getElementById("studyBtnLabel");
+      const elBtnHeaderGrade = document.getElementById("btnHeaderGrade");
+      const elHeaderGradeLabel = document.getElementById("headerGradeLabel");
+
+      const elSidebarDrawer = document.getElementById("sidebarDrawer");
+      const elBtnOpenNavDrawer = document.getElementById("btnOpenNavDrawer");
+      const elBtnCloseNavDrawer = document.getElementById("btnCloseNavDrawer");
+      const elBtnDrawerSeeScore = document.getElementById("btnDrawerSeeScore");
+      const elBtnDrawerReset = document.getElementById("btnDrawerReset");
+      const elBtnReviewAnswers = document.getElementById("btnReviewAnswers");
+      const elBtnResetFromResult = document.getElementById("btnResetFromResult");
+
+      function openWelcomePopup() {
+        elWelcomePopup.classList.add("open");
+      }
+
+      function closeWelcomePopup() {
+        elWelcomePopup.classList.remove("open");
+      }
+
+      elBtnClosePopup.addEventListener("click", closeWelcomePopup);
+      elBtnStartQuiz.addEventListener("click", closeWelcomePopup);
+      elBtnOpenDonate.addEventListener("click", openWelcomePopup);
+      elWelcomePopup.addEventListener("click", function (e) {
+        if (e.target === elWelcomePopup) closeWelcomePopup();
+      });
+
+      elBtnOpenNavDrawer.addEventListener("click", function () {
+        elSidebarDrawer.classList.add("mobile-open");
+      });
+
+      elBtnCloseNavDrawer.addEventListener("click", function () {
+        elSidebarDrawer.classList.remove("mobile-open");
+      });
+
+      elSidebarDrawer.addEventListener("click", function (e) {
+        if (e.target === elSidebarDrawer) {
+          elSidebarDrawer.classList.remove("mobile-open");
+        }
+      });
+
+      function getCheckSvg() {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      }
+
+      function getCrossSvg() {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+      }
+
+      function showResultScreen() {
+        isSubmitted = true;
+        elSidebarDrawer.classList.remove("mobile-open");
+
+        let correct = 0;
+        let wrong = 0;
+        let empty = 0;
+
+        userAnswers.forEach(function (ans, idx) {
+          const correctIdx = decodeKey(questions[idx].k);
+          if (ans === null) {
+            empty++;
+          } else if (ans === correctIdx) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        });
+
+        const score = Math.round((correct / questions.length) * 100);
+        document.getElementById("scoreValue").textContent = score;
+        document.getElementById("correctCount").textContent = `${correct} Benar`;
+        document.getElementById("wrongCount").textContent = `${wrong} Salah`;
+        document.getElementById("emptyCount").textContent = `${empty} Kosong`;
+
+        let predicate = "Perlu Latihan Lagi";
+        if (score >= 90) predicate = "Sangat Memuaskan";
+        else if (score >= 75) predicate = "Tuntas & Baik";
+        else if (score >= 60) predicate = "Cukup Baik";
+        document.getElementById("gradePredicate").textContent = predicate;
+
+        elQuizMainGrid.style.display = "none";
+        elMobileToolbar.style.display = "none";
+        elResultScreen.classList.add("visible");
+        elHeaderGradeLabel.textContent = "Lihat Nilai";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function returnToQuizReview(targetIndex) {
+        elResultScreen.classList.remove("visible");
+        elQuizMainGrid.style.display = "";
+        elMobileToolbar.style.display = "";
+        currentIndex = typeof targetIndex === "number" ? targetIndex : 0;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetAll() {
+        questions = prepareQuizData(questionGroups);
+        currentIndex = 0;
+        userAnswers = new Array(questions.length).fill(null);
+        revealedQuestions = new Array(questions.length).fill(false);
+        isSubmitted = false;
+        studyMode = false;
+        elBtnToggleStudy.classList.remove("active");
+        elStudyBtnLabel.textContent = "Pembahasan";
+        elSidebarDrawer.classList.remove("mobile-open");
+
+        elResultScreen.classList.remove("visible");
+        elQuizMainGrid.style.display = "";
+        elMobileToolbar.style.display = "";
+
+        updateProgress();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderNavGrid() {
+        elNavGrid.innerHTML = "";
+        questions.forEach(function (_, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-num";
+          btn.textContent = idx + 1;
+          if (idx === currentIndex) btn.classList.add("current");
+
+          if (isSubmitted) {
+            const correctIdx = decodeKey(questions[idx].k);
+            if (userAnswers[idx] === correctIdx) {
+              btn.classList.add("graded-correct");
+            } else if (userAnswers[idx] !== null) {
+              btn.classList.add("graded-wrong");
+            }
+          } else if (userAnswers[idx] !== null) {
+            btn.classList.add("answered");
+          }
+
+          btn.addEventListener("click", function () {
+            currentIndex = idx;
+            elSidebarDrawer.classList.remove("mobile-open");
+            renderQuestion();
+          });
+          elNavGrid.appendChild(btn);
+        });
+      }
+
+      function updateProgress() {
+        const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+        const pct = Math.round((answeredCount / questions.length) * 100);
+
+        elProgressFill.style.width = `${pct}%`;
+        elAnsweredLabel.textContent = `${answeredCount} / ${questions.length} Terjawab`;
+        elPercentLabel.textContent = `${pct}%`;
+
+        elMobileProgressFill.style.width = `${pct}%`;
+        elMobileAnsweredLabel.textContent = `${answeredCount}/${questions.length} Terjawab`;
+        elMobilePercentLabel.textContent = `${pct}%`;
+      }
+
+      function renderQuestion() {
+        const item = questions[currentIndex];
+        const correctIdx = decodeKey(item.k);
+        const selected = userAnswers[currentIndex];
+        const showKey = isSubmitted || studyMode || revealedQuestions[currentIndex];
+        const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+        const allAnswered = answeredCount === questions.length;
+        const isLastQuestion = currentIndex === questions.length - 1;
+
+        elQuestionBadge.textContent = `Soal ${currentIndex + 1} dari ${questions.length}`;
+        elQuestionTopic.textContent = item.topic;
+
+        if (item.passageKey && passages[item.passageKey]) {
+          elPassageTitle.textContent = passages[item.passageKey].title;
+          elPassageBody.innerHTML = passages[item.passageKey].html;
+          elPassageBox.classList.add("visible");
+        } else {
+          elPassageBox.classList.remove("visible");
+          elPassageBody.innerHTML = "";
+        }
+
+        elQuestionText.innerHTML = item.q;
+
+        elOptionsList.innerHTML = "";
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-item";
+
+          let statusIcon = "";
+
+          if (showKey) {
+            btn.classList.add("locked");
+            if (optIdx === correctIdx) {
+              btn.classList.add("correct");
+              statusIcon = getCheckSvg();
+            } else if (selected === optIdx && selected !== correctIdx) {
+              btn.classList.add("wrong");
+              statusIcon = getCrossSvg();
+            }
+          } else if (selected === optIdx) {
+            btn.classList.add("selected");
+          }
+
+          btn.innerHTML = `
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span class="option-label">${optText}</span>
+            <span class="option-status-icon">${statusIcon}</span>
+          `;
+
+          btn.addEventListener("click", function () {
+            if (isSubmitted) return;
+            userAnswers[currentIndex] = optIdx;
+            updateProgress();
+            renderQuestion();
+          });
+
+          elOptionsList.appendChild(btn);
+        });
+
+        if (!isSubmitted && (allAnswered || (isLastQuestion && selected !== null))) {
+          elFinishPromptText.textContent = allAnswered
+            ? `Seluruh ${questions.length} soal telah terjawab. Lanjut untuk melihat nilai akhir?`
+            : `Kamu sudah di soal terakhir (${answeredCount}/${questions.length} terjawab).`;
+          elFinishPrompt.classList.add("visible");
+        } else {
+          elFinishPrompt.classList.remove("visible");
+        }
+
+        if (showKey) {
+          elFormulaText.innerHTML = `Konsep Kunci: ${item.formula}`;
+          elExplanationSteps.innerHTML = `<strong>Kunci (${letters[correctIdx]}):</strong> ${item.steps}`;
+          elExplanationBox.classList.add("visible");
+        } else {
+          elExplanationBox.classList.remove("visible");
+        }
+
+        elBtnPrev.disabled = currentIndex === 0;
+
+        if (isLastQuestion) {
+          elBtnNext.disabled = false;
+          elBtnNext.classList.add("success");
+          elBtnNextLabel.textContent = "Lihat Nilai";
+        } else {
+          elBtnNext.disabled = false;
+          elBtnNext.classList.remove("success");
+          elBtnNextLabel.textContent = "Selanjutnya";
+        }
+
+        renderNavGrid();
+      }
+
+      elBtnPrev.addEventListener("click", function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      elBtnNext.addEventListener("click", function () {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          showResultScreen();
+        }
+      });
+
+      elBtnCheckSingle.addEventListener("click", function () {
+        revealedQuestions[currentIndex] = !revealedQuestions[currentIndex];
+        renderQuestion();
+      });
+
+      elBtnToggleStudy.addEventListener("click", function () {
+        studyMode = !studyMode;
+        elBtnToggleStudy.classList.toggle("active", studyMode);
+        elStudyBtnLabel.textContent = studyMode ? "Pembahasan Aktif" : "Pembahasan";
+        if (elResultScreen.classList.contains("visible")) {
+          returnToQuizReview(currentIndex);
+        } else {
+          renderQuestion();
+        }
+      });
+
+      elBtnHeaderGrade.addEventListener("click", showResultScreen);
+      elBtnPromptSeeScore.addEventListener("click", showResultScreen);
+      elBtnDrawerSeeScore.addEventListener("click", showResultScreen);
+
+      elBtnReviewAnswers.addEventListener("click", function () { returnToQuizReview(0); });
+      elBtnResetFromResult.addEventListener("click", resetAll);
+      elBtnDrawerReset.addEventListener("click", resetAll);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (elWelcomePopup.classList.contains("open")) {
+            closeWelcomePopup();
+            return;
+          }
+          if (elSidebarDrawer.classList.contains("mobile-open")) {
+            elSidebarDrawer.classList.remove("mobile-open");
+            return;
+          }
+        }
+        if (elWelcomePopup.classList.contains("open") || elResultScreen.classList.contains("visible")) return;
+
+        if (e.key === "ArrowRight") {
+          if (currentIndex < questions.length - 1) {
+            currentIndex++;
+            renderQuestion();
+          } else {
+            showResultScreen();
+          }
+        } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        } else if (!isSubmitted && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const keyUpper = e.key.toUpperCase();
+          const optIdx = letters.indexOf(keyUpper);
+          if (optIdx !== -1) {
+            userAnswers[currentIndex] = optIdx;
+            updateProgress();
+            renderQuestion();
+          }
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        openWelcomePopup();
+      });
+
+      updateProgress();
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
